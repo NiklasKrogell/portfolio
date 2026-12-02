@@ -6,7 +6,6 @@ export const siteConfig = {
 
     author: {
         name: "Niklas Krogell",
-        email: "niklas.krogell@gmail.com",
         github: "https://github.com/NiklasKrogell",
         linkedin: "https://www.linkedin.com/in/niklas-krogell-39b9b720b/",
     },
