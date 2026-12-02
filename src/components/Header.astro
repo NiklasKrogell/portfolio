@@ -1,0 +1,30 @@
+---
+import { siteConfig } from "../config/site";
+import Container from "./Container.astro";
+
+const currentPath = Astro.url.pathname;
+
+const isActive = (path: string) => {
+  return currentPath === path || currentPath.startsWith(path + "/");
+};
+---
+
+<header class="border-b">
+    <Container class="py-4 flex items-center justify-betweeen gap-4">
+        <a href="/" class="font-semibold">{siteConfig.name}</a>
+
+        <nav aria-label="Valikko">
+            <ul class="flex gap-4 sm:gap-6">
+                {siteConfig.nav.map((item) => (
+                    <li>
+                        <a href={item.href} class:list={[
+                            "hover:underline",
+                            isActive(item.href) && "font-semibold underline",
+                            ]}
+                            aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</a>
+                    </li>
+                ))}
+            </ul>
+        </nav>
+    </Container>
+</header>

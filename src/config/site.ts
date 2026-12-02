@@ -12,4 +12,10 @@ export const siteConfig = {
 
     defaultlocale: "fi",
     locales: ["fi", "en"],
+
+    nav: [
+        { label: "Projektit", href: "/projects" },
+        { label: "Blogi", href: "/blog" },
+        { label: "Tietoa minusta", href: "/about" },
+    ]
 } as const;

@@ -3,6 +3,7 @@ import "../styles/global.css";
 import { siteConfig } from "../config/site";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import Container from "../components/Container.astro";
 
 interface Props {
     title?: string;
@@ -25,7 +26,9 @@ const lang = Astro.currentLocale ?? siteConfig.defaultlocale;
   <body class="min-h-screen flex flex-col">
     <Header />
     <main class="flex-1">
-        <slot/>
+        <Container class="py-8">
+            <slot/>
+        </Container>
     </main>
     <Footer />
   </body>
