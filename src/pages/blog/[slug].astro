@@ -1,0 +1,55 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getPosts, getPostSlug } from "../../lib/blog";
+
+export async function getStaticPaths() {
+  const posts = await getPosts("fi");
+
+  return posts.map((post) => ({
+    params: { slug: getPostSlug(post) },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<"blog">;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const dateFormat = new Intl.DateTimeFormat("fi-FI", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <article>
+    <header>
+      <h1>{post.data.title}</h1>
+      <time datetime={post.data.date.toISOString()}>
+        {dateFormat.format(post.data.date)}
+      </time>
+      {post.data.updated && (
+        <p>
+          Päivitetty{" "}
+          <time datetime={post.data.updated.toISOString()}>
+            {dateFormat.format(post.data.updated)}
+          </time>
+        </p>
+      )}
+      {post.data.tags.length > 0 && (
+        <ul>
+          {post.data.tags.map((tag) => <li>#{tag}</li>)}
+        </ul>
+      )}
+    </header>
+
+    <Content />
+  </article>
+
+  <a href="/blog">Takaisin</a>
+</BaseLayout>

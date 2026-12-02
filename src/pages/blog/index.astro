@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getPosts, getPostSlug } from "../../lib/blog";
+
+const posts = await getPosts("fi");
+
+const dateFormat = new Intl.DateTimeFormat("fi-FI", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+---
+
+<BaseLayout title="Blogi" description="Kirjoituksia ohjelmistokehityksestä.">
+  <h1>Blogi</h1>
+
+  {posts.length === 0 ? (
+    <p>Ei vielä kirjoituksia.</p>
+  ) : (
+    <ul>
+      {posts.map((post) => (
+        <li>
+          <article>
+            <h2>
+              <a href={`/blog/${getPostSlug(post)}`}>{post.data.title}</a>
+            </h2>
+            <time datetime={post.data.date.toISOString()}>
+              {dateFormat.format(post.data.date)}
+            </time>
+            {post.data.draft && <span>(luonnos)</span>}
+            <p>{post.data.description}</p>
+          </article>
+        </li>
+      ))}
+    </ul>
+  )}
+</BaseLayout>
