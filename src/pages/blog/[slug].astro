@@ -2,6 +2,8 @@
 import { render, type CollectionEntry } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getPosts, getPostSlug } from "../../lib/blog";
+import { formatDate } from "../../lib/dateFormat";
+import Image from "astro/components/Image.astro";
 
 export async function getStaticPaths() {
   const posts = await getPosts("fi");
@@ -18,12 +20,6 @@ interface Props {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
-
-const dateFormat = new Intl.DateTimeFormat("fi-FI", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-});
 ---
 
 <BaseLayout title={post.data.title} description={post.data.description}>
@@ -31,13 +27,13 @@ const dateFormat = new Intl.DateTimeFormat("fi-FI", {
     <header>
       <h1>{post.data.title}</h1>
       <time datetime={post.data.date.toISOString()}>
-        {dateFormat.format(post.data.date)}
+        {formatDate(post.data.date, "fi")}
       </time>
       {post.data.updated && (
         <p>
           Päivitetty{" "}
           <time datetime={post.data.updated.toISOString()}>
-            {dateFormat.format(post.data.updated)}
+            {formatDate(post.data.updated, "fi")}
           </time>
         </p>
       )}
@@ -47,7 +43,9 @@ const dateFormat = new Intl.DateTimeFormat("fi-FI", {
         </ul>
       )}
     </header>
-
+    {post.data.cover && (
+      <Image src={post.data.cover} alt={`Kuva blogikirjoitukseen ${post.data.title}`} />
+    )}
     <Content />
   </article>
 

@@ -1,14 +1,9 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getPosts, getPostSlug } from "../../lib/blog";
+import { formatDate } from "../../lib/dateFormat";
 
 const posts = await getPosts("fi");
-
-const dateFormat = new Intl.DateTimeFormat("fi-FI", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-});
 ---
 
 <BaseLayout title="Blogi" description="Kirjoituksia ohjelmistokehityksestä.">
@@ -25,7 +20,7 @@ const dateFormat = new Intl.DateTimeFormat("fi-FI", {
               <a href={`/blog/${getPostSlug(post)}`}>{post.data.title}</a>
             </h2>
             <time datetime={post.data.date.toISOString()}>
-              {dateFormat.format(post.data.date)}
+              {formatDate(post.data.date, "fi")}
             </time>
             {post.data.draft && <span>(luonnos)</span>}
             <p>{post.data.description}</p>
