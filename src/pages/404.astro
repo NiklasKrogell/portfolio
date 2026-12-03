@@ -1,8 +1,41 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { siteConfig } from "../config/site";
 ---
 
-<BaseLayout title="404 - Sivua ei löydy" description="Sivua ei löydy.">
-  <h1>404 - Sivua ei löydy</h1>
-  <p>Sivua, jota etsit, ei ole olemassa.</p>
+<BaseLayout title="Sivua ei löytynyt" description="Etsimääsi sivua ei löytynyt.">
+  <section class="py-12 sm:py-20">
+    <p class="font-semibold text-teal text-6xl sm:text-8xl" aria-hidden="true">404</p>
+
+    <h1 class="mt-6 text-3xl font-semibold sm:text-4xl">Sivua ei löytynyt</h1>
+
+    <pre class="mt-6 overflow-x-auto rounded-lg bg-navy p-4 text-sm text-mist" aria-hidden="true"><code><span class="text-white">&gt;</span> cd {Astro.url.pathname}
+cd: no such file or directory</code></pre>
+
+    <p class="mt-6 max-w-prose">
+      Sivu on ehkä siirretty tai poistettu, tai linkissä on virhe.
+      Tästä pääset eteenpäin:
+    </p>
+
+    <ul class="mt-6 flex flex-wrap gap-3">
+      <li>
+        <a
+          href="/"
+          class="inline-block rounded bg-teal px-4 py-2 text-white no-underline hover:bg-navy"
+        >
+          Etusivulle
+        </a>
+      </li>
+      {siteConfig.nav.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class="inline-block rounded border border-teal px-4 py-2 hover:bg-teal/10"
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
 </BaseLayout>
