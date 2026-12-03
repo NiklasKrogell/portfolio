@@ -1,1 +1,31 @@
 @import "tailwindcss";
+
+@theme {
+    --color-navy: #071B2B;
+    --color-teal: #167d8d;
+    --color-mist: #b9e4e8;
+
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-mono);
+  }
+
+  body {
+    @apply bg-white text-navy;
+  }
+
+  a {
+    @apply text-teal underline-offset-4 hover:underline;
+  }
+
+  h1 {
+    @apply text-3xl font-semibold;
+  }
+
+  h2 {
+    @apply text-2xl font-semibold;
+  }
+}
