@@ -26,7 +26,8 @@ const { Content } = await render(post);
 
 <BaseLayout title={post.data.title} description={post.data.description}>
   <article>
-    <header class="mb-8 border-b border-mist pb-6">
+    <a href="/blog">Takaisin</a>
+    <header class="mb-8 border-b border-teal pb-6">
       <h1 class="text-3xl font-semibold leading-tight text-balance sm:text-4xl">
         {post.data.title}
       </h1>
@@ -56,7 +57,7 @@ const { Content } = await render(post);
     {post.data.cover && (
       <Image src={post.data.cover} alt="" class="mb-8 w-full rounded-lg" />
     )}
-    <div class="prose max-w-none">
+    <div class="prose max-w-none border-b border-teal py-6">
       <Content />
     </div>
   </article>
