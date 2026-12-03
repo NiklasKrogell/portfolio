@@ -3,7 +3,7 @@ import { render, type CollectionEntry } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getPosts, getPostSlug } from "../../lib/blog";
 import { formatDate } from "../../lib/dateFormat";
-import Image from "astro/components/Image.astro";
+import { Image } from "astro:assets";
 
 export async function getStaticPaths() {
   const posts = await getPosts("fi");
@@ -44,7 +44,7 @@ const { Content } = await render(post);
       )}
     </header>
     {post.data.cover && (
-      <Image src={post.data.cover} alt={`Kuva blogikirjoitukseen ${post.data.title}`} />
+      <Image src={post.data.cover} alt="" />
     )}
     <Content />
   </article>
