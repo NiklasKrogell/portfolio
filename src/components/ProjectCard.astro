@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getSlug } from "../lib/i18n";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { project } = Astro.props;
+const { title, description, tech } = project.data;
+---
+
+<article>
+  <h2>
+    <a href={`/projects/${getSlug(project)}`}>{title}</a>
+  </h2>
+  <p>{description}</p>
+  <ul aria-label="Teknologiat">
+    {tech.map((t) => <li>{t}</li>)}
+  </ul>
+</article>

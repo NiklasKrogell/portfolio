@@ -1,0 +1,52 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { formatDate } from "../../lib/dateFormat";
+import { Image } from "astro:assets";
+import { getSlug } from "../../lib/i18n";
+import { getProjects } from "../../lib/projects";
+
+export async function getStaticPaths() {
+  const projects = await getProjects("fi");
+
+  return projects.map((project) => ({
+    params: { slug: getSlug(project) },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+
+<BaseLayout title={project.data.title} description={project.data.description}>
+  <article>
+    <header>
+      <h1>{project.data.title}</h1>
+      <time datetime={project.data.date.toISOString()}>
+        {formatDate(project.data.date, "fi")}
+      </time>
+      {project.data.tech.length > 0 && (
+        <ul>
+          {project.data.tech.map((tech) => <li>{tech}</li>)}
+        </ul>
+      )}
+      {(project.data.repo || project.data.demo) && (
+        <ul>
+            {project.data.repo && <li><a href={project.data.repo}>Lähdekoodi</a></li>}
+            {project.data.demo && <li><a href={project.data.demo}>Demo</a></li>}
+        </ul>
+      )}
+    </header>
+    {project.data.cover && (
+      <Image src={project.data.cover} alt="" />
+    )}
+    <Content />
+  </article>
+
+  <a href="/blog">Takaisin</a>
+</BaseLayout>
