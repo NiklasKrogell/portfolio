@@ -1,4 +1,4 @@
-import type { Lang } from "./blog";
+import type { Lang } from "./i18n";
 
 export function formatDate(date: Date, lang: Lang) {
   return new Intl.DateTimeFormat(lang === "fi" ? "fi-FI" : "en-GB", {

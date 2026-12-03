@@ -1,15 +1,16 @@
 ---
 import { render, type CollectionEntry } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getPosts, getPostSlug } from "../../lib/blog";
+import { getPosts } from "../../lib/blog";
 import { formatDate } from "../../lib/dateFormat";
 import { Image } from "astro:assets";
+import { getSlug } from "../../lib/i18n";
 
 export async function getStaticPaths() {
   const posts = await getPosts("fi");
 
   return posts.map((post) => ({
-    params: { slug: getPostSlug(post) },
+    params: { slug: getSlug(post) },
     props: { post },
   }));
 }

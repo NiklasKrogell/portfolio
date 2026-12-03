@@ -1,6 +1,5 @@
 import { getCollection, type CollectionEntry } from "astro:content";
-
-export type Lang = "fi" | "en";
+import type { Lang } from "./i18n";
 
 export async function getPosts(lang: Lang) {
   const posts = await getCollection("blog", ({ id, data }: CollectionEntry<"blog">) => {
@@ -13,8 +12,4 @@ export async function getPosts(lang: Lang) {
     (a: CollectionEntry<"blog">, b: CollectionEntry<"blog">) =>
       b.data.date.valueOf() - a.data.date.valueOf(),
   );
-}
-
-export function getPostSlug(post: CollectionEntry<"blog">) {
-  return post.id.split("/").slice(1).join("/");
 }
