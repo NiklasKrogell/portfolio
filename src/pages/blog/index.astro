@@ -2,8 +2,6 @@
 import BlogCard from "../../components/BlogCard.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getPosts } from "../../lib/blog";
-import { formatDate } from "../../lib/dateFormat";
-import { getSlug } from "../../lib/i18n";
 
 const posts = await getPosts("fi");
 ---
@@ -12,14 +10,14 @@ const posts = await getPosts("fi");
   title="Blogi"
   description="Omia kirjoitelmiani."
 >
-  <h1>Blogi</h1>
+  <h1 class="pb-6 underline">Blogi</h1>
 
   {posts.length === 0 ? (
     <p>Ei vielä kirjoituksia.</p>
   ) : (
-    <ul class="grid gap-6 sm:grid-cols-2">
+    <ul>
       {posts.map((post) => (
-        <li>
+        <li class="py-6">
           <BlogCard post={post} />
         </li>
       ))}

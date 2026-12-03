@@ -12,13 +12,17 @@ const { title, description, tech } = project.data;
 const Heading = `h${headingLevel}` as "h2" | "h3";
 ---
 
-<article>
-  <Heading>
-    <a href={`/projects/${getSlug(project)}`}>{title}</a>
+<article 
+class="relative flex h-full flex-col rounded-lg border border-teal p-6 transition-colors 
+hover:border-mist has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-mist">
+  <Heading class="text-xl font-semibold">
+    <a href={`/projects/${getSlug(project)}`}
+    class="text-navy no-underline after:absolute after:inset-0 focus-visible:outline-none">
+    {title}</a>
   </Heading>
   {project.data.draft && <span>(luonnos)</span>}
-  <p>{description}</p>
-  <ul aria-label="Teknologiat">
+  <p class="mt-3">{description}</p>
+  <ul class="mt-auto flex flex-wrap gap-2 pt-4" aria-label="Teknologiat">
     {tech.map((t) => <li>{t}</li>)}
   </ul>
 </article>
