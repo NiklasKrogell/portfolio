@@ -14,7 +14,7 @@ tech: ["Astro", "TypeScript", "Tailwind CSS"]
 # cover: "./kansikuva.jpg"
 # coverAlt: "Kuvaile, mitä kuvassa näkyy"
 
-featured: false
+featured: true
 draft: true
 ---
 
