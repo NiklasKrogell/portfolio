@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getSlug } from "../lib/i18n";
+
+interface Props {
+  post: CollectionEntry<"blog">;
+}
+
+const { post } = Astro.props;
+const { title, tags } = post.data;
+---
+
+<article>
+  <h2>
+    <a href={`/blog/${getSlug(post)}`}>{title}</a>
+  </h2>
+  {post.data.draft && <span>(luonnos)</span>}
+  <ul aria-label="Tunnisteet">
+    {tags.map((tag) => <li>{tag}</li>)}
+  </ul>
+</article>

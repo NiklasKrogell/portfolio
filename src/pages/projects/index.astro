@@ -1,8 +1,26 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { getProjects } from "../../lib/projects";
+
+const projects = await getProjects("fi");
 ---
 
-<BaseLayout title="Projektit" description="Projektini">
+<BaseLayout
+  title="Projektit"
+  description="Tekemiäni projekteja."
+>
   <h1>Projektit</h1>
-  <p>Projektit tulevat tähän.</p>
+
+  {projects.length === 0 ? (
+    <p>Ei vielä projekteja.</p>
+  ) : (
+    <ul class="grid gap-6 sm:grid-cols-2">
+      {projects.map((project) => (
+        <li>
+          <ProjectCard project={project} />
+        </li>
+      ))}
+    </ul>
+  )}
 </BaseLayout>

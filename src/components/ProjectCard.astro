@@ -14,6 +14,7 @@ const { title, description, tech } = project.data;
   <h2>
     <a href={`/projects/${getSlug(project)}`}>{title}</a>
   </h2>
+  {project.data.draft && <span>(luonnos)</span>}
   <p>{description}</p>
   <ul aria-label="Teknologiat">
     {tech.map((t) => <li>{t}</li>)}
