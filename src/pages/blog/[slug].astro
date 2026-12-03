@@ -47,7 +47,9 @@ const { Content } = await render(post);
     {post.data.cover && (
       <Image src={post.data.cover} alt="" />
     )}
-    <Content />
+    <div class="prose max-w-none">
+      <Content />
+    </div>
   </article>
 
   <a href="/blog">Takaisin</a>

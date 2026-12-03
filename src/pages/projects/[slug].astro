@@ -45,8 +45,10 @@ const { Content } = await render(project);
     {project.data.cover && (
       <Image src={project.data.cover} alt="" />
     )}
-    <Content />
+    <div class="prose max-w-none">
+      <Content />
+    </div>
   </article>
 
-  <a href="/blog">Takaisin</a>
+  <a href="/projects">Takaisin</a>
 </BaseLayout>
