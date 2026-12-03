@@ -5,16 +5,16 @@ import Container from './Container.astro';
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t">
-    <Container class="py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+<footer class="mt-16 bg-navy text-mist">
+    <Container class="py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
         <p>© {year} {siteConfig.name}</p>
 
-        <ul class="flex gap-4">
+        <ul class="flex gap-6">
         <li>
-            <a href={siteConfig.author.github} target="_blank" rel="me noopener noreferrer" class="hover:underline">GitHub</a>
+            <a href={siteConfig.author.github} target="_blank" rel="me noopener noreferrer" class="text-mist hover:text-white">GitHub</a>
         </li>
         <li>
-            <a href={siteConfig.author.linkedin} target="_blank" rel="me noopener noreferrer" class="hover:underline">LinkedIn</a>
+            <a href={siteConfig.author.linkedin} target="_blank" rel="me noopener noreferrer" class="text-mist hover:text-white">LinkedIn</a>
         </li>
         </ul>
     </Container>
