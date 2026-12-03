@@ -13,5 +13,5 @@ Työnhaun ohella rakentelen omia projektejani ja kehitän osaamistani edelleen.
 
 ## Mitä teen vapaa-ajallani
 
-Vapaa-ajallani, työskentelyn ja opiskelun ulkopuolella, vietän aikaa puolisoni ja lemmikkiemme kanssa. Harrastuksiini kuuluu monipuolinen liikunta, kalastus ja shakinpeluu (huonolla menestyksellä).
+Vapaa-ajallani, työskentelyn ja opiskelun ulkopuolella, vietän aikaa puolisoni ja lemmikkiemme kanssa. Harrastuksiini kuuluu monipuolinen liikunta ja kalastus.
 Lisäksi olen lähiaikoina kiinnostunut 3D-mallintamisesta hankittuani 3D-tulostimen.

@@ -9,7 +9,7 @@ repo: "https://github.com/NiklasKrogell/JobApplicationManager"
 cover: "./tyonhakucrm.png"
 coverAlt: "Työnhaku-CRM:n päänäkymä"
 
-featured: true
+featured: false
 draft: false
 ---
 
