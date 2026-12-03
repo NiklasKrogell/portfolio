@@ -1,8 +1,8 @@
 export const siteConfig = {
     name: "Niklas Krogell",
-    title: "Niklas Krogell | Software Developer",
+    title: "Niklas Krogell",
     description: "My personal portfolio website showcasing my work and projects.",
-    // url: "https://niklaskrogell.com",
+    url: "https://niklaskrogell.com",
 
     author: {
         name: "Niklas Krogell",
