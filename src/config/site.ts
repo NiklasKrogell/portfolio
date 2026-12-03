@@ -8,6 +8,7 @@ export const siteConfig = {
         name: "Niklas Krogell",
         github: "https://github.com/NiklasKrogell",
         linkedin: "https://www.linkedin.com/in/niklas-krogell-39b9b720b/",
+        email: "niklas.krogell@gmail.com",
     },
 
     defaultlocale: "fi",

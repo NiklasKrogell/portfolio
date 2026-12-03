@@ -1,8 +1,79 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Tag from "../components/Tag.astro";
+import { siteConfig } from "../config/site";
+import { Content as AboutText } from "../content/about/fi.md";
+import profileImage from "../assets/MinäSuomenlinnassaRajattu.jpeg";
+
+const skills = [
+  { group: "Frontend", items: ["React", "React Native", "Material UI", "Flutter", "Astro", "Tailwind CSS"] },
+  { group: "Backend", items: ["Node.js", "Express", ".NET", "PostgreSQL", "MongoDB"] },
+  { group: "Kielet", items: ["TypeScript", "JavaScript", "C#", "Dart"] },
+  { group: "Muut", items: ["ML", "Data Science", "AI ja automaatio", "IoT-järjestelmät", "Taloushallinto", "Projektinhallinta", "Asiakaspalvelu", "3D-mallinnus"] },
+];
 ---
 
-<BaseLayout title="Tietoa" description="Tietoa minusta.">
-  <h1>Tietoa</h1>
-  <p>Tämä on tietoja minusta.</p>
+<BaseLayout
+  title="Tietoa minusta"
+  description="Kuka on Niklas Krogell"
+>
+  <section class="flex flex-col-reverse gap-8 sm:flex-row sm:items-center">
+    <div class="flex-1">
+      <h1 class="text-3xl font-semibold sm:text-4xl">Minusta</h1>
+      <p class="mt-4 text-lg">
+        Olen Niklas, tietotekniikan insinööri, ohjelmistokehittäjä ja taloushallinnon ammattilainen. Minua kiinnostaa teknologia, data ja liiketoiminnan kehittäminen.
+      </p>
+    </div>
+    <Image
+      src={profileImage}
+      alt="Niklas Krogell"
+      width={192}
+      height={192}
+      class="size-40 rounded-full object-cover sm:size-48"
+    />
+  </section>
+
+  <section class="mt-12 prose max-w-none">
+    <AboutText />
+  </section>
+
+  <section class="mt-12 border-t border-mist pt-12" aria-labelledby="skills-heading">
+    <h2 id="skills-heading">Osaaminen</h2>
+    <dl class="mt-6 space-y-4">
+      {skills.map(({ group, items }) => (
+        <div>
+          <dt class="font-semibold">{group}</dt>
+          <dd class="mt-2">
+            <ul class="flex flex-wrap gap-2">
+              {items.map((item) => <li><Tag>{item}</Tag></li>)}
+            </ul>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="mt-12 border-t border-mist pt-12" aria-labelledby="contact-heading">
+    <h2 id="contact-heading">Ota yhteyttä</h2>
+    <p class="mt-4">
+      Olen avoin uusille projekteille ja mahdollisuuksille. Laita viestiä Linkkarissa tai sähköpostilla: <a href={`mailto:${siteConfig.author.email}`}>{siteConfig.author.email}</a> 
+    </p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a
+        href={siteConfig.author.linkedin}
+        rel="me"
+        class="inline-block rounded bg-teal px-4 py-2 text-white no-underline hover:bg-navy"
+      >
+        LinkedIn
+      </a>
+      <a
+        href={siteConfig.author.github}
+        rel="me"
+        class="inline-block rounded border border-teal px-4 py-2 hover:bg-teal/10"
+      >
+        GitHub
+      </a>
+    </div>
+  </section>
 </BaseLayout>
