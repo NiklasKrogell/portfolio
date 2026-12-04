@@ -18,6 +18,4 @@ Valehtelisin jos väittäisin, ettei opinnäytetyön tekeminen näin nopeasti ol
 
 Nyt odotellaan vielä arvosanaa opinnäytetyöstä ja viimeisestä matematiikan kurssista. Sitten olisi valmista.
 
-Opinnäytetyöni on luettavissa <a href="https://urn.fi/URN:NBN:fi:amk-2026120437032" target="_blank">Theseuksessa</a>
-
-Jos sinulla on työ joka kaipaa tekijää, ota yhteyttä! Ei se oo kun tekee vaan.
+Opinnäytetyöni on luettavissa <a href="https://urn.fi/URN:NBN:fi:amk-2026120437032" target="_blank">Theseuksessa</a> ja toteutuksesta kerron hieman <a href="https://niklaskrogell.com/projects/taskmanager/" target="_blank">projektisivulla</a>.
